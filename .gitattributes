@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.srt text eol=lf
+*.vtt text eol=lf
+*.svg text eol=lf
+*.zip binary
+*.tgz binary

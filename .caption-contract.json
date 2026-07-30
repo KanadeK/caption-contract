@@ -1,0 +1,40 @@
+{
+  "$schema": "./schemas/config.schema.json",
+  "profile": "default",
+  "include": [
+    "examples/healthy/**/*.srt",
+    "examples/healthy/**/*.vtt",
+    "examples/tracks/**/*.srt",
+    "examples/tracks/**/*.vtt"
+  ],
+  "exclude": [
+    "node_modules/**",
+    "dist/**",
+    "artifacts/**"
+  ],
+  "failOn": "warning",
+  "thresholds": {
+    "maxCps": 20,
+    "maxCharsPerLine": 42,
+    "maxLines": 2,
+    "minDurationMs": 833,
+    "maxDurationMs": 7000,
+    "minGapMs": 80,
+    "minLineBalance": 0.25
+  },
+  "compare": {
+    "minCoverage": 0.8,
+    "maxTimingDriftMs": 500,
+    "maxCueCountDrift": 0.25
+  },
+  "languages": {
+    "zh": {
+      "maxCps": 12,
+      "maxCharsPerLine": 20
+    },
+    "ja": {
+      "maxCps": 12,
+      "maxCharsPerLine": 20
+    }
+  }
+}

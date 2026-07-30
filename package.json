@@ -1,0 +1,64 @@
+{
+  "name": "caption-contract",
+  "version": "0.1.0",
+  "description": "A local-first quality gate for SRT and WebVTT captions with track comparison, baselines, SARIF, and a GitHub Action.",
+  "type": "module",
+  "bin": {
+    "caption-contract": "./bin/caption-contract.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./reporters": "./src/reporters/index.js"
+  },
+  "files": [
+    "action",
+    "action.yml",
+    "bin",
+    "docs",
+    "examples",
+    "schemas",
+    "src",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-functions=85 --test-coverage-branches=80",
+    "format:source": "node scripts/format-source.js",
+    "lint": "node scripts/lint.js",
+    "test:integration": "node scripts/integration-check.js",
+    "demo": "node scripts/demo.js",
+    "verify": "node scripts/verify.js",
+    "package": "node scripts/package-release.js",
+    "package:determinism": "node scripts/determinism-check.js",
+    "package:smoke": "node scripts/package-smoke.js",
+    "release:check": "node scripts/release-check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "accessibility",
+    "captions",
+    "ci",
+    "github-action",
+    "localization",
+    "sarif",
+    "srt",
+    "subtitles",
+    "webvtt"
+  ],
+  "author": "KanadeK <121669563+KanadeK@users.noreply.github.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/caption-contract.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KanadeK/caption-contract/issues"
+  },
+  "homepage": "https://github.com/KanadeK/caption-contract#readme"
+}

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/KanadeK/caption-contract/main/schemas/config.schema.json",
+  "title": "Caption Contract configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "profile": {
+      "enum": [
+        "default",
+        "broadcast",
+        "short-form"
+      ]
+    },
+    "include": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "failOn": {
+      "enum": [
+        "error",
+        "warning",
+        "info",
+        "none"
+      ]
+    },
+    "maxWarnings": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "thresholds": {
+      "$ref": "#/$defs/thresholds"
+    },
+    "compare": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minCoverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxTimingDriftMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxCueCountDrift": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "error",
+          "warning",
+          "info",
+          "off"
+        ]
+      }
+    },
+    "languages": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/languageThresholds"
+      }
+    },
+    "ignore": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxCps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxCharsPerLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxLines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minDurationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxDurationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minGapMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minLineBalance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "languageThresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxCps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxCharsPerLine": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxLines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minDurationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxDurationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minGapMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minLineBalance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

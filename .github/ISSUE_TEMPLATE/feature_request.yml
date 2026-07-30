@@ -1,0 +1,25 @@
+name: Feature request
+description: Propose a rule, reporter, subtitle format, or workflow improvement.
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Real workflow
+      description: Who has the problem, and at what stage of caption delivery?
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Desired contract
+      description: Describe the input, deterministic result, severity, and safe repair.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Standard or evidence
+      description: Link to an authoritative format specification or delivery guide when applicable.

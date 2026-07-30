@@ -1,0 +1,11 @@
+1
+00:00:01,000 --> 00:00:03,800
+The starter plan costs $12 per month.
+
+2
+00:00:04,000 --> 00:00:06,800
+It includes 50 private projects.
+
+3
+00:00:07,000 --> 00:00:09,800
+Visit https://example.test to begin.

@@ -1,0 +1,15 @@
+1
+00:00:01,000 --> 00:00:03,400
+Welcome to the launch briefing.
+
+2
+00:00:03,600 --> 00:00:06,200
+Today we will test the new workflow.
+
+3
+00:00:06,400 --> 00:00:09,200
+Every result stays on your device.
+
+4
+00:00:09,400 --> 00:00:12,400
+Review the report before you publish.

@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+        node:
+          - 20
+          - 24
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: node bin/caption-contract.js lint examples/healthy --fail-on warning
+      - run: node bin/caption-contract.js compare examples/tracks/product-demo.en.srt examples/tracks/product-demo.zh.srt --fail-on warning
+
+  full-gate:
+    name: Full release-shaped gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm run verify
+      - run: npm run package:determinism
+      - name: Exercise the repository action
+        uses: ./
+        with:
+          paths: examples/healthy
+          fail-on: warning
+      - uses: actions/upload-artifact@v7
+        with:
+          name: caption-contract-release-candidate
+          path: |
+            dist/*.tgz
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/release-manifest.json
+          if-no-files-found: error

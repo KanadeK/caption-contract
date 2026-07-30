@@ -1,0 +1,21 @@
+7
+00:00:01,000 --> 00:00:01,300
+This extremely long line cannot possibly be read in three tenths of a second by a real viewer.
+
+9
+00:00:01,200 --> 00:00:04,000
+The annual plan saved 50% in 2026.
+
+10
+00:00:04,020 --> 00:00:12,500
+<i>This tag never closes.
+This cue also has
+three visible lines.
+
+11
+00:00:13,000 --> 00:00:15,000
+Repeated export artifact.
+
+12
+00:00:15,100 --> 00:00:17,100
+Repeated export artifact.

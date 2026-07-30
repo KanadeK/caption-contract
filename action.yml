@@ -1,0 +1,35 @@
+name: Caption Contract
+description: Lint SRT/WebVTT captions and block quality regressions without uploading subtitle content.
+author: KanadeK
+branding:
+  icon: check-square
+  color: purple
+inputs:
+  paths:
+    description: Newline-separated files, directories, or glob patterns.
+    required: false
+    default: .
+  config:
+    description: Path to a Caption Contract JSON configuration.
+    required: false
+  baseline:
+    description: Optional baseline file containing accepted finding fingerprints.
+    required: false
+  fail-on:
+    description: Minimum severity that fails the action (error, warning, info, or none).
+    required: false
+  max-warnings:
+    description: Optional non-negative warning budget.
+    required: false
+outputs:
+  errors:
+    description: Number of active errors.
+  warnings:
+    description: Number of active warnings.
+  findings:
+    description: Total number of active findings.
+  suppressed:
+    description: Number of findings suppressed by the baseline.
+runs:
+  using: node24
+  main: action/index.js

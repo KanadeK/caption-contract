@@ -109,3 +109,16 @@ test("converts parser diagnostics into stable findings", () => {
   assert.equal(first[0].ruleId, "parse/malformed-cue");
   assert.equal(first[0].fingerprint, second[0].fingerprint);
 });
+
+test("handles adversarial markup and trailing tabs without ambiguous regular expressions", () => {
+  const findings = analyze(`1
+00:00:01,000 --> 00:00:03,000
+${"<".repeat(50_000)}>Readable
+
+2
+00:00:03,200 --> 00:00:05,200
+<b>Still readable</b>\t
+`);
+  assert.ok(findings.some((finding) => finding.ruleId === "content/trailing-whitespace"));
+  assert.equal(findings.some((finding) => finding.ruleId === "content/unbalanced-markup"), false);
+});

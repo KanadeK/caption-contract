@@ -12,7 +12,7 @@ import {
 
 function report(findings = []) {
   return {
-    tool: { name: "caption-contract", version: "0.1.0" },
+    tool: { name: "caption-contract", version: "0.1.1" },
     command: "lint",
     generatedAt: "2026-01-01T00:00:00.000Z",
     files: ["captions/demo.srt"],

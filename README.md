@@ -7,7 +7,7 @@
 [![CI](https://github.com/KanadeK/caption-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/caption-contract/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/KanadeK/caption-contract/actions/workflows/codeql.yml/badge.svg)](https://github.com/KanadeK/caption-contract/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/caption-contract)](https://github.com/KanadeK/caption-contract/releases)
-[![Coverage](https://img.shields.io/badge/coverage-97.84%25-brightgreen)](#acceptance)
+[![Coverage](https://img.shields.io/badge/coverage-97.70%25-brightgreen)](#acceptance)
 [![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-70e1f5)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-b58cff)](LICENSE)
 
@@ -71,10 +71,10 @@ Caption Contract is distributed through immutable GitHub Releases.
 
 ```bash
 # Install directly from the tagged GitHub source
-npm install --global github:KanadeK/caption-contract#v0.1.0
+npm install --global github:KanadeK/caption-contract#v0.1.1
 
-# Or download caption-contract-0.1.0.tgz from Releases, then:
-npm install --global ./caption-contract-0.1.0.tgz
+# Or download caption-contract-0.1.1.tgz from Releases, then:
+npm install --global ./caption-contract-0.1.1.tgz
 ```
 
 Node.js 20 or newer is required. The package has no runtime dependencies.
@@ -202,7 +202,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: KanadeK/caption-contract@v0.1.0
+      - uses: KanadeK/caption-contract@v0.1.1
         with:
           paths: |
             captions/**/*.srt
@@ -286,7 +286,7 @@ npm run package:smoke
 npm run release:check
 ```
 
-The v0.1.0 gate contains 58 tests with 97.84% line, 88.75% branch, and 95.92%
+The v0.1.1 gate contains 59 tests with 97.70% line, 88.89% branch, and 95.95%
 function coverage, plus a spawned-CLI integration scenario.
 
 If any command fails, follow the [repair guide](docs/repair.md). It separates

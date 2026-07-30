@@ -163,8 +163,8 @@ npm run package:smoke
 
 Expected files:
 
-- `dist/caption-contract-0.1.0.tgz`
-- `dist/caption-contract-v0.1.0.zip`
+- `dist/caption-contract-0.1.1.tgz`
+- `dist/caption-contract-v0.1.1.zip`
 - `dist/release-manifest.json`
 - `dist/SHA256SUMS.txt`
 

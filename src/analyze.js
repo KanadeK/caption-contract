@@ -15,12 +15,32 @@ import {
 import { thresholdsForLanguage } from "./config.js";
 
 function markupIsBalanced(text) {
-  const tags = text.match(/<\/?(?:b|i|u|c(?:\.[\w-]+)?|v|lang)(?:\s[^>]*)?>/giu) || [];
+  const supported = new Set(["b", "c", "i", "lang", "u", "v"]);
   const stack = [];
-  for (const tag of tags) {
-    const closing = tag.startsWith("</");
-    const name = tag.match(/^<\/?([a-z]+)/iu)?.[1]?.toLowerCase();
-    if (!name) {
+  let cursor = 0;
+  while (cursor < text.length) {
+    const start = text.indexOf("<", cursor);
+    if (start === -1) {
+      break;
+    }
+    const end = text.indexOf(">", start + 1);
+    if (end === -1) {
+      break;
+    }
+    const tag = text.slice(start + 1, end);
+    const closing = tag.startsWith("/");
+    let nameEnd = closing ? 1 : 0;
+    while (nameEnd < tag.length) {
+      const code = tag.charCodeAt(nameEnd);
+      const isAsciiLetter = (code >= 65 && code <= 90) || (code >= 97 && code <= 122);
+      if (!isAsciiLetter) {
+        break;
+      }
+      nameEnd += 1;
+    }
+    const name = tag.slice(closing ? 1 : 0, nameEnd).toLowerCase();
+    cursor = end + 1;
+    if (!supported.has(name)) {
       continue;
     }
     if (closing) {
@@ -186,7 +206,7 @@ export function analyzeDocument(document, config, options = {}) {
       }
     }
     cue.textLines.forEach((line, index) => {
-      if (/[ \t]+$/u.test(line)) {
+      if (line.endsWith(" ") || line.endsWith("\t")) {
         pushFinding(findings, "content/trailing-whitespace", {
           ...base,
           line: cue.textLine + index,

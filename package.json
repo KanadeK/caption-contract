@@ -1,6 +1,6 @@
 {
   "name": "caption-contract",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A local-first quality gate for SRT and WebVTT captions with track comparison, baselines, SARIF, and a GitHub Action.",
   "type": "module",
   "bin": {

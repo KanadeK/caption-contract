@@ -26,10 +26,27 @@ export function fingerprint(parts) {
   return sha256(parts.map((part) => String(part ?? "")).join("\u241f")).slice(0, 20);
 }
 
+function removeDelimited(value, opening, closing) {
+  const chunks = [];
+  let cursor = 0;
+  while (cursor < value.length) {
+    const start = value.indexOf(opening, cursor);
+    if (start === -1) {
+      break;
+    }
+    const end = value.indexOf(closing, start + opening.length);
+    if (end === -1) {
+      break;
+    }
+    chunks.push(value.slice(cursor, start));
+    cursor = end + closing.length;
+  }
+  chunks.push(value.slice(cursor));
+  return chunks.join("");
+}
+
 export function stripMarkup(value) {
-  return value
-    .replace(/<[^>]*>/gu, "")
-    .replace(/\{\\[^}]+\}/gu, "")
+  return removeDelimited(removeDelimited(value, "<", ">"), "{\\", "}")
     .replace(/&nbsp;/giu, " ")
     .replace(/&(?:amp|lt|gt|quot|apos);/giu, "x");
 }

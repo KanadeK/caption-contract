@@ -7,7 +7,7 @@
 [![CI](https://github.com/KanadeK/caption-contract/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/caption-contract/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/KanadeK/caption-contract/actions/workflows/codeql.yml/badge.svg)](https://github.com/KanadeK/caption-contract/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/KanadeK/caption-contract)](https://github.com/KanadeK/caption-contract/releases)
-[![Coverage](https://img.shields.io/badge/coverage-97.84%25-brightgreen)](#验收)
+[![Coverage](https://img.shields.io/badge/coverage-97.70%25-brightgreen)](#验收)
 [![Runtime dependencies](https://img.shields.io/badge/运行时依赖-0-70e1f5)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-b58cff)](LICENSE)
 
@@ -49,10 +49,10 @@ Caption Contract 通过不可变的 GitHub Release 发布：
 
 ```bash
 # 直接安装指定 GitHub 标签
-npm install --global github:KanadeK/caption-contract#v0.1.0
+npm install --global github:KanadeK/caption-contract#v0.1.1
 
-# 或从 Release 下载 caption-contract-0.1.0.tgz 后安装
-npm install --global ./caption-contract-0.1.0.tgz
+# 或从 Release 下载 caption-contract-0.1.1.tgz 后安装
+npm install --global ./caption-contract-0.1.1.tgz
 ```
 
 需要 Node.js 20 或更高版本，没有运行时依赖。
@@ -166,7 +166,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: KanadeK/caption-contract@v0.1.0
+      - uses: KanadeK/caption-contract@v0.1.1
         with:
           paths: |
             captions/**/*.srt
@@ -218,8 +218,8 @@ npm run package:smoke
 npm run release:check
 ```
 
-v0.1.0 的本地门禁包含 58 项测试：行覆盖率 97.84%、分支覆盖率 88.75%、
-函数覆盖率 95.92%，另有通过真实 CLI 子进程执行的集成验收。
+v0.1.1 的本地门禁包含 59 项测试：行覆盖率 97.70%、分支覆盖率 88.89%、
+函数覆盖率 95.95%，另有通过真实 CLI 子进程执行的集成验收。
 
 失败时请按[修复手册](docs/repair.md)处理。手册分别覆盖字幕 finding、
 解析失败、环境失败、CI 失败、打包失败和 GitHub 认证失败，不建议无差别

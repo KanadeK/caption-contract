@@ -53,7 +53,7 @@ test("shows help, version, rule explanations, and usage failures", async () => {
 
     output = capture(directory);
     assert.equal(await main(["--version"], output.io), 0);
-    assert.match(output.state.stdout, /^0\.1\.0/u);
+    assert.match(output.state.stdout, /^0\.1\.1/u);
 
     output = capture(directory);
     assert.equal(await main(["explain", "timing/overlap"], output.io), 0);

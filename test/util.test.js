@@ -33,6 +33,9 @@ test("normalizes and matches paths and subtitle extensions", () => {
 
 test("measures visible graphemes and infers languages", () => {
   assert.equal(stripMarkup("<i>Hello</i> &amp; {\\an8}world"), "Hello x world");
+  assert.equal(stripMarkup("<<script>alert(1)</script>"), "alert(1)");
+  assert.equal(stripMarkup(`${"<".repeat(50_000)}>safe`), "safe");
+  assert.equal(stripMarkup("literal < remains"), "literal < remains");
   assert.equal(visibleText("<i>Hello</i>\n world"), "Hello world");
   assert.equal(graphemeLength("你好", "zh"), 2);
   assert.equal(inferLanguage("episode.zh-Hans.srt"), "zh-hans");

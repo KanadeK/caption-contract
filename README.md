@@ -201,7 +201,7 @@ jobs:
   captions:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: KanadeK/caption-contract@v0.1.0
         with:
           paths: |

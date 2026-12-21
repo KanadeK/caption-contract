@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/KanadeK/caption-contract)](https://github.com/KanadeK/caption-contract/releases)
 [![Coverage](https://img.shields.io/badge/coverage-97.70%25-brightgreen)](#acceptance)
 [![Runtime dependencies](https://img.shields.io/badge/runtime_dependencies-0-70e1f5)](package.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-b58cff)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **Make caption quality regressions fail like tests—without uploading unreleased dialogue.**
 
@@ -324,4 +324,4 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Every rule change needs a
 synthetic fixture, a false-positive argument, a deterministic expected result,
 and a repair path.
 
-Caption Contract is available under the [MIT License](LICENSE).
+Caption Contract is available under the [MITNC-1.0](LICENSE).

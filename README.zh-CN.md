@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/KanadeK/caption-contract)](https://github.com/KanadeK/caption-contract/releases)
 [![Coverage](https://img.shields.io/badge/coverage-97.70%25-brightgreen)](#验收)
 [![Runtime dependencies](https://img.shields.io/badge/运行时依赖-0-70e1f5)](package.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-b58cff)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **让字幕质量回退像测试失败一样可见，同时不上传未发布的对白。**
 
@@ -244,4 +244,4 @@ WebVTT 解析结构参考
 - 安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要创建公开 Issue。
 
 贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。项目采用
-[MIT License](LICENSE)。
+[MITNC-1.0](LICENSE)。
